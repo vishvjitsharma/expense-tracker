@@ -66,11 +66,8 @@ function Profile() {
 
       alert(data.msg || "Profile updated!");
 
-      // 🔥 Notify Navbar to refresh
-      localStorage.setItem("profileUpdated", Date.now());
-
       setIsEditing(false);
-      fetchUser();
+      fetchUser(); // refresh profile data
 
     } catch (error) {
       console.error(error);
@@ -87,7 +84,6 @@ function Profile() {
 
         {!isEditing ? (
           <>
-            {/* 👁 VIEW MODE */}
             <p><strong>Name:</strong> {user.name}</p>
             <p><strong>Email:</strong> {user.email}</p>
 
@@ -99,49 +95,46 @@ function Profile() {
             </button>
           </>
         ) : (
-          <>
-            {/* ✏️ EDIT MODE */}
-            <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-4">
 
-              <input
-                type="text"
-                name="name"
-                value={formData.name}
-                onChange={handleChange}
-                className="w-full border p-2 rounded"
-              />
+            <input
+              type="text"
+              name="name"
+              value={formData.name}
+              onChange={handleChange}
+              className="w-full border p-2 rounded"
+            />
 
-              <input
-                type="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
-                className="w-full border p-2 rounded"
-              />
+            <input
+              type="email"
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
+              className="w-full border p-2 rounded"
+            />
 
-              <input
-                type="password"
-                name="password"
-                placeholder="New Password (optional)"
-                value={formData.password}
-                onChange={handleChange}
-                className="w-full border p-2 rounded"
-              />
+            <input
+              type="password"
+              name="password"
+              placeholder="New Password (optional)"
+              value={formData.password}
+              onChange={handleChange}
+              className="w-full border p-2 rounded"
+            />
 
-              <button className="w-full bg-green-500 text-white py-2 rounded hover:bg-green-600">
-                Save Changes
-              </button>
+            <button className="w-full bg-green-500 text-white py-2 rounded hover:bg-green-600">
+              Save Changes
+            </button>
 
-              <button
-                type="button"
-                onClick={() => setIsEditing(false)}
-                className="w-full bg-gray-400 text-white py-2 rounded hover:bg-gray-500"
-              >
-                Cancel
-              </button>
+            <button
+              type="button"
+              onClick={() => setIsEditing(false)}
+              className="w-full bg-gray-400 text-white py-2 rounded hover:bg-gray-500"
+            >
+              Cancel
+            </button>
 
-            </form>
-          </>
+          </form>
         )}
 
       </div>
